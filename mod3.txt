@@ -1,0 +1,33 @@
+package project;
+
+import java.util.concurrent.*;
+
+// Generic Controller
+class DeviceController<T> {
+    private T device;
+    public DeviceController(T device) {
+        this.device = device;
+    }
+    public void controlAction(Runnable action) {
+        action.run();
+    }
+}
+
+public class mod3 {
+    public static void main(String[] args) {
+        Light light = new Light("Auto Light");
+        DeviceController<Light> controller = new DeviceController<>(light);
+
+        ExecutorService executor = Executors.newSingleThreadExecutor();
+        Runnable autoTask = () -> {
+            light.turnOn();
+            try { Thread.sleep(2000); } catch (InterruptedException e) { Thread.currentThread().interrupt(); }
+            light.turnOff();
+        };
+
+        System.out.println("Starting automated task...");
+        executor.submit(autoTask);
+        executor.shutdown();
+    }
+}
+

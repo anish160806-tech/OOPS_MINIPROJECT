@@ -1,0 +1,45 @@
+package project;
+
+import java.io.*;
+import java.net.*;
+
+public class mod4 {
+
+    // Simple Server
+    static class SmartHomeServer implements Runnable {
+        public void run() {
+            try (ServerSocket serverSocket = new ServerSocket(5000)) {
+                System.out.println("Server started. Waiting for client...");
+                Socket clientSocket = serverSocket.accept();
+                BufferedReader in = new BufferedReader(new InputStreamReader(clientSocket.getInputStream()));
+                String command = in.readLine();
+                System.out.println("Received Command: " + command);
+                clientSocket.close();
+            } catch (IOException e) {
+                System.out.println("Server Error: " + e.getMessage());
+            }
+        }
+    }
+
+    // Simple Client
+    static class SmartHomeClient implements Runnable {
+        public void run() {
+            try (Socket socket = new Socket("localhost", 5000);
+                 PrintWriter out = new PrintWriter(socket.getOutputStream(), true)) {
+                out.println("Turn ON Living Room Light");
+                System.out.println("Command sent to server.");
+            } catch (IOException e) {
+                System.out.println("Client Error: " + e.getMessage());
+            }
+        }
+    }
+
+    public static void main(String[] args) {
+        Thread server = new Thread(new SmartHomeServer());
+        Thread client = new Thread(new SmartHomeClient());
+        server.start();
+
+        try { Thread.sleep(1000); } catch (InterruptedException e) { Thread.currentThread().interrupt(); }
+        client.start();
+    }
+}

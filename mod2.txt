@@ -1,0 +1,46 @@
+package project;
+
+import java.io.*;
+
+// Interface for data persistence
+interface DataPersistable {
+    void saveDeviceData(String deviceName, boolean status) throws IOException;
+    void loadDeviceData(String deviceName) throws IOException;
+}
+
+class DeviceDataHandler implements DataPersistable {
+
+    @Override
+    public void saveDeviceData(String deviceName, boolean status) throws IOException {
+        try (FileWriter fw = new FileWriter(deviceName + ".txt")) {
+            fw.write(deviceName + ":" + (status ? "ON" : "OFF"));
+            System.out.println("Device data saved for " + deviceName);
+        } catch (IOException e) {
+            System.out.println("Error saving device data: " + e.getMessage());
+            throw e;
+        }
+    }
+
+    @Override
+    public void loadDeviceData(String deviceName) throws IOException {
+        try (BufferedReader br = new BufferedReader(new FileReader(deviceName + ".txt"))) {
+            String data = br.readLine();
+            System.out.println("Loaded Data → " + data);
+        } catch (IOException e) {
+            System.out.println("Error loading device data: " + e.getMessage());
+            throw e;
+        }
+    }
+}
+
+public class mod2 {
+    public static void main(String[] args) {
+        DeviceDataHandler handler = new DeviceDataHandler();
+        try {
+            handler.saveDeviceData("LivingRoomLight", true);
+            handler.loadDeviceData("LivingRoomLight");
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+}

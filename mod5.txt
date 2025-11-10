@@ -1,0 +1,36 @@
+package project;
+
+import javax.swing.*;
+import java.awt.*;
+
+public class mod5 {
+
+    public static void main(String[] args) {
+        JFrame frame = new JFrame("Smart Home Control Panel");
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        frame.setSize(400, 250);
+
+        Light light = new Light("Living Room");
+
+        JLabel status = new JLabel("Light is OFF");
+        JButton onButton = new JButton("Turn ON");
+        JButton offButton = new JButton("Turn OFF");
+
+        onButton.addActionListener(e -> {
+            light.turnOn();
+            status.setText("Light is ON");
+        });
+
+        offButton.addActionListener(e -> {
+            light.turnOff();
+            status.setText("Light is OFF");
+        });
+
+        frame.setLayout(new FlowLayout());
+        frame.add(onButton);
+        frame.add(offButton);
+        frame.add(status);
+
+        frame.setVisible(true);
+    }
+}

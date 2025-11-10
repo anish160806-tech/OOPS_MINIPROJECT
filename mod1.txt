@@ -1,0 +1,62 @@
+package project;
+
+// Object-Oriented Core Module
+abstract class SmartDevice {
+    protected String deviceName;
+    protected boolean isOn;
+
+    public SmartDevice(String name) {
+        this.deviceName = name;
+    }
+
+    public abstract void turnOn();
+    public abstract void turnOff();
+
+    public void showStatus() {
+        System.out.println(deviceName + " is " + (isOn ? "ON" : "OFF"));
+    }
+}
+
+class Light extends SmartDevice {
+    public Light(String name) { super(name); }
+
+    @Override
+    public void turnOn() {
+        isOn = true;
+        System.out.println(deviceName + " Light turned ON");
+    }
+
+    @Override
+    public void turnOff() {
+        isOn = false;
+        System.out.println(deviceName + " Light turned OFF");
+    }
+}
+
+class Fan extends SmartDevice {
+    public Fan(String name) { super(name); }
+
+    @Override
+    public void turnOn() {
+        isOn = true;
+        System.out.println(deviceName + " Fan turned ON");
+    }
+
+    @Override
+    public void turnOff() {
+        isOn = false;
+        System.out.println(deviceName + " Fan turned OFF");
+    }
+}
+
+public class mod1 {
+    public static void main(String[] args) {
+        SmartDevice light = new Light("Living Room");
+        SmartDevice fan = new Fan("Bedroom");
+
+        light.turnOn();
+        fan.turnOn();
+        light.showStatus();
+        fan.showStatus();
+    }
+}
